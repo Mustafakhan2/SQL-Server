@@ -1,9 +1,19 @@
- --Aggregate functions 
+--Windows Function
+SELECT * from Sales.Orders
+--Total sales
 SELECT 
-    customer_id,
-    COUNT(*) totalOrder, 
-    SUM(sales) totalSales, 
-    MAX(sales) highestSales, 
-    MIN(sales) lowestSales
-FROM orders
-GROUP BY customer_id
+SUM(Sales) TotalSales 
+FROM Sales.Orders
+
+--Total sale for each prodect
+SELECT 
+ProductID, 
+SUM(Sales) TotalSales
+from Sales.Orders
+GROUP BY ProductID
+
+--Find total sale with orderid and order date 
+SELECT 
+    ProductId,
+    SUM(Sales) OVER(PARTITION BY ProductID) TotalSalesByProduct
+from Sales.Orders
